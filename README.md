@@ -1,46 +1,51 @@
-# Getting Started with Create React App
+# My Task List
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A to-do app built with React and TypeScript. Add tasks, rename them inline, mark them done, and filter the list.
+The app logic is covered by React Testing Library tests.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Add a task (blank names are ignored)
+- Edit a task's name inline, with Save and Cancel
+- Mark a task completed or undo it; completed tasks are struck through and can't be edited
+- Remove a task
+- Filter by **All**, **Active** or **Completed**, with a live count on each filter
+- A counter of unfinished tasks
 
-### `npm start`
+## Tech stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- React 18 with TypeScript (Create React App)
+- Bootstrap 5 for layout and styling
+- Jest and React Testing Library
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Project structure
 
-### `npm test`
+```
+src/
+├── App.tsx              # state: tasks, new-task input, active filter
+├── TodoTypes.d.ts       # Task and TaskFilter types
+├── App.test.tsx         # add, edit, remove, complete and un-complete flows
+└── components/
+    ├── TaskList.tsx     # renders the filtered list
+    └── Task.tsx         # one task, with view and edit modes
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting started
 
-### `npm run build`
+Requires Node.js 16 or later.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/devbhagyashri/MyTaskListApp.git
+cd MyTaskListApp
+npm install
+npm start        # http://localhost:3000
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Tests
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm test
+```
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+The tests render the app and drive it the way a user would: they add a task, then edit it, remove it,
+and toggle it completed and back, checking the filter counts after each step.
